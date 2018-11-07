@@ -13,16 +13,17 @@ All contributions will be Public Domain; and MIT License in countries that don't
 Your contribution should:
 - be donated to Public Domain
 - maintain StandardJS formatting
-- include test coverage
+- include updated test coverage
 - include documentation updating where applicable
-- `Web UI` should never use the `Internal API`
-- include an updated sitemap.txt (if changed)
-- include an updated tests.txt (if changed)
+- probably not use internal APIs
+- include an updated sitemap.txt
+- include an updated tests.txt
 
 Your contribution should not:
-- add client-side javascript
-- install more node_modules
-- require another database
+- add browser javascript
+- add node_modules
+- add dependencies
+- add build processes
 
 # Modules
 
@@ -37,7 +38,7 @@ Dashboard modules allow you to extend the Dashboard and APIs and Web UI with add
 
 When Dashboard is configured to use modules it unifies the `src` directory from Dashboard, modules and the root application to create a combined sitemap.   That requires modules to use the same folder structure as Dashboard.
 
-## Optional ideals for your module
+## Optional ideals for modules you write
 
 - be donated to Public Domain
 - maintain StandardJS formatting for consistency when people explore our code

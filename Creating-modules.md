@@ -71,7 +71,6 @@ Endpoints export may export route configuration and methods for HTTP requests:
 
         {
             auth: false, // allow guest access to this endpoint
-            lock: true, // require authorization
             before: (req),
             delete: (req),
             get: (req),
@@ -79,19 +78,3 @@ Endpoints export may export route configuration and methods for HTTP requests:
             post: (req),
             put: (req)
         }
-
-### Authorization locks
-
-When you are modifying account data, or sensitive data, or important data, it is very simple to require the user enter their credentials before committing the change.
-
-When specifying `lock: true` in an API endpoint Dashboard will copy the POST data to Redis and lock the session until the user has authorized the change.  When the change is authorized the POST data is restored and applied.
-
-The `before` handler will run prior to copying the POST data to Redis so you can verify or modify the data prior to storage.  The `verb` handler will run on the next API request if the user has to authenticate.  
-
-Dashboard will automatically run the `verb` handler on the same API request if a prior authorization is still in effect, but the user may redirect to the authorization page then back to the previous URL.
-
-Your `Web UI` content handler should check for the completed authorization before both GET and POST requests, or in the `before` handler:
-
-      if (req.session.lockURL === req.url && req.session.unlocked) {
-        await global.api.user.MODULE.createThing.post(req)
-      }

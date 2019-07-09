@@ -8,7 +8,7 @@ Add HTML and NodeJS files in your `/src/www`.  Anything in `/administrator` and 
         NodeJS: /src/www/account/my-page.js
         URL: /account/my-page
 
-When Dashboard starts it scans the root directory, modules and itself to construct a single sitemap showing the combined `/src/www`.  There are [content template settings](https://github.com/userappstore/dashboard/wiki/Content-template-settings) you can specify in your HTML.
+When Dashboard starts it scans the root directory, modules and itself to construct a single sitemap showing the combined `/src/www`.  There are [content template settings](https://github.com/userdashboard/dashboard/wiki/Content-template-settings) you can specify in your HTML.
 
 ## Environment variables 
 These control individual settings and can be configured in your ENV:
@@ -37,12 +37,12 @@ These control individual settings and can be configured in your ENV:
 Dashboard is a NodeJS application so it has a `package.json` configuring certain information and Dashboard shares it for its own configuration.  The configuration falls into three groups:
 
 1) Modules that are downloaded via `npm install` need to be explicitly included:
-2) Page, Template and Server handlers [modify content and requests](https://github.com/userappstore/dashboard/wiki/Server-Request-Lifecycle)
+2) Page, Template and Server handlers [modify content and requests](https://github.com/userdashboard/dashboard/wiki/Server-Request-Lifecycle)
 3) Menu links for users and administrators
 
         "dashboard": {
           "modules": [
-            "@userappstore/stripe-subcriptions"
+            "@userdashboard/stripe-subcriptions"
           ],
           "content": [
             "/src/modify-page-or-template-content.js"

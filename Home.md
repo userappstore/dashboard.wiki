@@ -1,6 +1,6 @@
 # Dashboard Wiki
 
-This wiki contains additional development information and links to projects, apps and sites using [@userappstore/dashboard](https://github.com/userappstore/dashboard). For all code-related documentation, please refer to the bundled documentation in repository or download.
+This wiki contains additional development information and links to projects, apps and sites using [@userdashboard/dashboard](https://github.com/userdashboard/dashboard). For all code-related documentation, please refer to the bundled documentation in repository or download.
 
 ## Introduction
 
@@ -23,10 +23,10 @@ After installing NodeJS (8.12.0+) you can start using Dashboard by creating a ne
     $ mkdir project
     $ cd project
     $ npm init
-    $ npm install @userappstore/dashboard --only=production
+    $ npm install @userdashboard/dashboard
 
 To start the software you will need to create a script:
-    $ echo "require("@userappstore/dashboard").start(__dirname)" > main.js
+    $ echo "require("@userdashboard/dashboard").start(__dirname)" > main.js
     $ node main.js
 
 The dashboard software will now be running at `http://localhost:8080` and if you open that URL in your web browser you will see a 'blank application' that you can register, sign in to, administrate.  All that is left is populating your signed in home page with your own application content, provided by your own application server.

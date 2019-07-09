@@ -4,7 +4,7 @@ Dashboard modules can provide additional APIs and content integrated with Dashbo
 
       $ mkdir my-module
       $ cd my-module
-      $ npm install @userappstore/dashboard
+      $ npm install @userdashboard/dashboard
       # create main.js
       # create index.js exporting your internal API
       # add your content or API endpoints or whatever your module is
@@ -12,7 +12,7 @@ Dashboard modules can provide additional APIs and content integrated with Dashbo
 
 The main.js file: 
 
-        const dashboard = require('@userappstore/dashboard')
+        const dashboard = require('@userdashboard/dashboard')
         dashboard.start(__dirname)
 
 Your module can then be used by installing it and including it in the `package.json` configuration:

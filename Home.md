@@ -1,6 +1,6 @@
 # Dashboard Wiki
 
-This wiki contains additional development information and links to projects, apps and sites using [@userdashboard/dashboard](https://github.com/userdashboard/dashboard). For all code-related documentation, please refer to the bundled documentation in repository or download.
+This wiki contains additional development information and links to projects, apps and sites using [@userdashboard/dashboard](https://github.com/userdashboard/dashboard).
 
 ## Introduction
 

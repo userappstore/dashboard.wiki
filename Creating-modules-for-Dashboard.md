@@ -1,4 +1,4 @@
-# Creating modules
+# Creating modules for Dashboard
 
 Dashboard modules can provide additional APIs and content integrated with Dashboard when it scans the `/src/www` to create the sitemap.  A module is a NodeJS application with Dashboard as its dependency.
 

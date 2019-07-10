@@ -8,7 +8,7 @@ Dashboard and its official modules are all completely API-driven.  You can acces
 | Stripe Connect | https://github.com/userdashboard/stripe-connect/blob/master/api.md |
 | Maxmind Geoip | https://github.com/userdashboard/maxmind-geoip/blob/master/api.md |
 
-These APIs are simultaneously available in [NodeJS for module development](https://github.com/userdashboard/dashboard/wiki/Creating-modules-for-Dashboard) and to your application server via HTTP.
+These APIs are simultaneously available in [NodeJS for module development](https://github.com/userdashboard/dashboard/wiki/Creating-modules-for-Dashboard) and to your application server via HTTP.  An optional [Dashboard configuration setting](https://github.com/userdashboard/dashboard/wiki/Configuring-Dashboard) exposes the API publicly to access via browser JavaScript.
 
 Requesting most routes from the API will require a user account and session id.  Your application server receives this data each time your Dashboard server requests content on behalf of a user.
 

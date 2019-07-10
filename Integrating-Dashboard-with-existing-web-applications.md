@@ -75,8 +75,8 @@ If you are using Dashboard's modules for [Organizations](https://github.com/user
 
 An example script to use the Dashboard server's API
 
-     const account = await proxy(`/api/user/account?accountid=${accountid}`, accountid, sessionid)
-     const organizations = await proxy(`/api/user/organizations/organizations?accountid=${accountid}&all=true`, accountid, sessionid)
+     const account = await proxy('GET', `/api/user/account?accountid=${accountid}`, null, accountid, sessionid)
+     const organizations = await proxy('GET', `/api/user/organizations/organizations?accountid=${accountid}&all=true`, null, accountid, sessionid)
 
     const proxy = util.promisify((method, path, data, accountid, sessionid, callback) => {
       const baseURLParts = process.env.DASHBOARD_SERVER.split('://')

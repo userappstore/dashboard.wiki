@@ -2,6 +2,10 @@
 
 Dashboard is a NodeJS web server.  Your application server can be written in any language.
 
+## What's in your web application
+
+This documentation assumes your existing web application, written whatever, outputs HTML, CSS, JavaScript etc for the user.  It has its own user registration and sign in that you coded from scratch, and maybe it has paid subscriptions or teams or even both.
+
 ## General requirements
 
   1.  The signed-in entry page is always `/home` for Dashboard.

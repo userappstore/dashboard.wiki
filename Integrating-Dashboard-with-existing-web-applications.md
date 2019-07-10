@@ -159,6 +159,12 @@ An example script to use the Dashboard server's API
       return proxyRequest.end()
     })
 
+## Part four:  Your web application now
+
+When you open your Dashboard server at `http://localhost:8000` you should see your original `/` content served by the Dashboard server via your application.  Navigating to `/account/register` will allow you to register and sign in, where you will see whatever your application serves on `/home`.
+
+The first account to register is the website owner with special administrative access.
+
 ### Integration case studies 
 
 `Hastebin` is an open source pastebin web application.  It started as a service for anonymous guests only, and was transformed with Dashboard and modules into a web application for registered users, with support for sharing posts with organizations and paid subscriptions.

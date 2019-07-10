@@ -103,7 +103,7 @@ Example verification code:
       })
     }
 
-## Part three:  Identifying the user, their organizations, their subscriptions
+## Part four:  Identifying the user, their organizations, their subscriptions
 
 Whenever a request is received from your Dashboard server you can view the user's account id received in the headers['x-accountid'].  You will also receive the uesr's session id.   Your APPLICATION_SERVER_TOKEN and these credentials permit access to [Dashboard's API](https://github.com/userdashboard/dashboard/blob/master/api.md).  
 
@@ -191,7 +191,7 @@ An example script to use the Dashboard server's API
       return proxyRequest.end()
     })
 
-### Part four:  Your web application now
+### Part five:  Your web application now
 
 When you open your Dashboard server at `http://localhost:8000` you will see your work-in-progress landing page and after registering you will see your application.
 

@@ -77,7 +77,7 @@ Whenever a request is received from your Dashboard server you can view the user'
 
 If you are using Dashboard's modules for [Organizations](https://github.com/userdashboard/organizations) or [Stripe Subscriptions](https://github.com/userdashboard/stripe-subscriptions) you can access more information about the user and use that information to mark data ownership, access rights, quotas etc.
 
-An example script to use the Dashboard server's API
+An example script to access the Dashboard server's API from your application server:
 
      const account = await dashboardServer('GET', `/api/user/account?accountid=${accountid}`, null, accountid, sessionid)
      const organizations = await dashboardServer('GET', `/api/user/organizations/organizations?accountid=${accountid}&all=true`, null, accountid, sessionid)

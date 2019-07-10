@@ -161,7 +161,7 @@ An example script to use the Dashboard server's API
 
 ## Part four:  Your web application now
 
-When you open your Dashboard server at `http://localhost:8000` you should see your original `/` content served by the Dashboard server via your application.  Navigating to `/account/register` will allow you to register and sign in, where you will see whatever your application serves on `/home`.
+When you open your Dashboard server at `http://localhost:8000` you should see your original `/` content served by the Dashboard server via your application.  Navigating to `/account/register` will allow you to register and sign in via Dashboard, where you will see whatever your application serves on `/home` when passed your user information.
 
 The first account to register is the website owner with special administrative access.
 

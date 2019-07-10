@@ -38,7 +38,43 @@ Make a new NodeJS project for your Dashboard server, then install Dashboard via 
      const dashboard = require('@userdashboard/dashboard')
      dashboard.start(__dirname)
 
-## Part two:  Accepting and verifying requests from your Dashboard server
+## Part two:  Set up your application server
+
+This example will use NodeJS to create an application server.  Yours can be in any programming language.  This server is going to provide a basic landing page and signed-in home page.
+
+Your application needs to be served from /home and and you can link to other URLs on your server and the user will click those links and Dashboard will serve its own content or yours.  CSS, JavaScript, images and page requests will all pass through to your server so you can serve files to the user.  When the user submits forms the d form data and uploaded files will be passed along to your server too.
+
+    const fs = require('fs')
+    const http = require('http')
+    const path = require('path')
+
+    const server = http.createServer(receiveRequest)
+    server.listen(3000, '127.0.0.1')
+
+    async function receiveRequest(req, res) {
+      const urlPath = req.url.split('?')[0]
+      let filename
+      switch (urlPath) {
+        case '/':
+          filename = 'index.html'
+          res.setHeader('content-type', 'text/html')
+          break
+        case '/home':
+          filename = 'home.html'
+          res.setHeader('content-type', 'text/html')
+          break
+      }
+      if (!filename) {
+        res.statusCode = 404
+        return res.end()
+      }
+      res.statusCode = 200
+      const fileContents = fs.readFileSync(path.join(`${__dirname}/src/www`, filename))
+      return res.end(fileContents)
+    }
+
+
+## Part three:  Accepting and verifying requests from your Dashboard server
 
 Your application server will not be accessed directly by the user, all users will sign in on your Dashboard server and as they request URLs the requests will be passed to your application server.  In the request headers the user's account id and session id will be provided along with a signature created using the `APPLICATION_SERVER_TOKEN` which both servers need to know.
 
@@ -155,30 +191,7 @@ An example script to use the Dashboard server's API
       return proxyRequest.end()
     })
 
-### Part four:  Writing your application
-
-Your application needs to be served from /home and and you can link to other URLs on your server and the user will click those links and Dashboard will serve its own content or yours.  Assets and other pages will all fall through to your server so it can serve files to the user, and form data and uploaded files will be passed along to your server too.
-
-To start with, have your application serve a landing page at `/`:
-
-    <html>
-      <head>
-        <title>Welcome to my app</title>
-      </head>
-      <body>
-          <a href="/account/signin">Sign in</a>
-          <a href="/account/register">Register</a>
-      </body>
-    </html>
-
-To start with, have your application serve a simple page at `/home`:
-
-    <html>
-      <head>
-        <title>Hello world</title>
-      </head>
-      <body>Hello world</body>
-    </html>
+### Part four:  Your web application now
 
 When you open your Dashboard server at `http://localhost:8000` you will see your work-in-progress landing page and after registering you will see your application.
 
